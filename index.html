@@ -1,0 +1,23 @@
+<!DOCTYPE html>
+<html lang="uk">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Тренер продавця DLYA TEBE</title>
+<style>body{font-family:system-ui,sans-serif;margin:0;padding:40px 20px;text-align:center;color:#333}</style>
+</head>
+<body>
+<p id="s">Завантажую тренера…</p>
+<script>
+// This small page only loads the real trainer page from the Google backend, so the trainer runs as a normal page and the microphone works.
+(function(){
+  var API="https://script.google.com/macros/s/AKfycbyp4oibysQq-bQDMaXeE7J_UjmU49HYZh--_NO4e3kdbt5IaL8IQGIQUgJ9O3KX7j2H6g/exec";
+  fetch(API+"?page=1",{credentials:"omit"}).then(function(r){ if(!r.ok) throw new Error(); return r.text(); }).then(function(html){
+    var boot='<script>window.TRAINER_API='+JSON.stringify(API)+';(function(){var f=window.fetch.bind(window);window.fetch=function(u,o){o=o||{};if(!o.credentials)o.credentials="omit";return f(u,o);};})();<\/script>';
+    html=html.replace(/<head>/i,function(m){ return m+boot; });
+    document.open(); document.write(html); document.close();
+  }).catch(function(){ document.getElementById("s").textContent="Не вдалося завантажити тренера. Перевір інтернет і онови сторінку."; });
+})();
+</script>
+</body>
+</html>
